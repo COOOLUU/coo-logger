@@ -13,7 +13,7 @@ pub fn init_logger(log_dir: &str, log_prefix: &str) -> LoggerGuard {
     let (non_blocking_stdout, fmt_guard) = tracing_appender::non_blocking(std::io::stdout());
 
     let subscriber = tracing_subscriber::registry()
-        .with(EnvFilter::from_default_env().or_else(|_| EnvFilter::try_new("info")))
+        .with(EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info")))
         .with(fmt::layer().with_writer(non_blocking_stdout).with_target(false))
         .with(fmt::layer().json().with_writer(non_blocking_file));
 
